@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ms. Herrick — Robotics</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --bg: #0d0d10;
+  --surface: #16161a;
+  --border: rgba(255,255,255,0.08);
+  --border2: rgba(255,255,255,0.14);
+  --text: #efefef;
+  --muted: #666;
+  --muted2: #999;
+  --accent: #a78bfa;
+  --accent-dim: rgba(167,139,250,0.12);
+  --accent-border: rgba(167,139,250,0.28);
+  --green: #4ade80;
+  --green-dim: rgba(74,222,128,0.08);
+  --green-border: rgba(74,222,128,0.22);
+}
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 1.5rem;
+  gap: 2.5rem;
+}
+header { text-align: center; }
+.title {
+  font-size: 1.6rem;
+  font-weight: 500;
+  color: var(--text);
+  margin-bottom: 0.4rem;
+}
+.subtitle {
+  font-size: 0.875rem;
+  color: var(--muted2);
+  font-family: 'DM Mono', monospace;
+}
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  width: 100%;
+  max-width: 860px;
+}
+.day-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1.1rem 1.25rem;
+  text-decoration: none;
+  transition: border-color 0.15s, background 0.15s;
+  color: inherit;
+}
+.day-card:hover {
+  border-color: var(--accent-border);
+  background: var(--accent-dim);
+}
+.day-card.today {
+  border-color: var(--accent-border);
+  background: var(--accent-dim);
+}
+.day-card.today .day-badge {
+  background: var(--accent-dim);
+  border-color: var(--accent-border);
+  color: var(--accent);
+}
+.day-date {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+.day-label {
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--text);
+}
+.day-desc {
+  font-size: 0.8rem;
+  color: var(--muted2);
+  line-height: 1.4;
+  margin-top: 2px;
+}
+.day-badge {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-family: 'DM Mono', monospace;
+  padding: 2px 9px;
+  border-radius: 99px;
+  border: 1px solid var(--green-border);
+  background: var(--green-dim);
+  color: var(--green);
+  margin-top: 4px;
+  align-self: flex-start;
+}
+footer {
+  font-size: 0.75rem;
+  color: var(--muted);
+  font-family: 'DM Mono', monospace;
+  text-align: center;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="title">Ms. Herrick — Robotics</div>
+  <div class="subtitle">classroom dashboards</div>
+</header>
+
+<div class="card-grid" id="card-grid">
+
+  <a class="day-card" href="2026-05-18.html" id="card-2026-05-18">
+    <div class="day-date">2026-05-18 — Monday</div>
+    <div class="day-label">Free Build Week — Day 1</div>
+    <div class="day-desc">Physical Arduino builds or TinkerCAD. Check out parts, build freely, return everything.</div>
+    <span class="day-badge" id="badge-2026-05-18">today</span>
+  </a>
+
+</div>
+
+<footer>add new dashboard files as yyyy-mm-dd.html and link them above</footer>
+
+<script>
+const today = new Date().toISOString().slice(0, 10);
+document.querySelectorAll('.day-card').forEach(card => {
+  const id = card.id.replace('card-', '');
+  const badge = document.getElementById('badge-' + id);
+  if (id === today) {
+    card.classList.add('today');
+    if (badge) badge.style.display = 'inline-block';
+  } else {
+    if (badge) badge.style.display = 'none';
+  }
+});
+</script>
+
+</body>
+</html>
